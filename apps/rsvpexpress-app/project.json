@@ -1,0 +1,90 @@
+{
+  "name": "rsvpexpress-app",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "rsvpexpress",
+  "sourceRoot": "apps/rsvpexpress-app/src",
+  "tags": [
+    "type:app",
+    "scope:rsvpexpress"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/apps/rsvpexpress-app",
+        "browser": "apps/rsvpexpress-app/src/main.ts",
+        "tsConfig": "apps/rsvpexpress-app/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/rsvpexpress-app/public"
+          }
+        ],
+        "styles": [
+          "apps/rsvpexpress-app/src/styles.scss"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "4mb",
+              "maximumError": "6mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "rsvpexpress-app:build:production"
+        },
+        "development": {
+          "buildTarget": "rsvpexpress-app:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "watch": false,
+        "runnerConfig": "apps/rsvpexpress-app/vitest.config.ts"
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "rsvpexpress-app:build",
+        "port": 4200,
+        "staticFilePath": "dist/apps/rsvpexpress-app/browser",
+        "spa": true
+      }
+    }
+  }
+}
