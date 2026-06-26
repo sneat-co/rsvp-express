@@ -1,12 +1,24 @@
-# sneat-ext-template
+# rsvp-express
 
-A template for starting a new **Sneat frontend extension** — an Nx workspace
-with an Angular + Ionic app that mounts a Sneat extension (the
-`contract` / `internal` / `shared` library triad) on the standard Sneat app
-shell (auth, spaces, UI).
+**RSVP.express** — the sharp, standalone front door for "confirm who's coming",
+built on the Sneat **eventus-mvp** RSVP engine. A host creates an RSVP *occasion*
+in one of several *verticals* (personal events, sport events, club/community
+events, classes/workshops, practice/training), shares a link + QR, and watches
+responses roll in.
 
-It is the frontend counterpart to [`sneat-mod-template`](https://github.com/sneat-co/sneat-mod-template)
-(which scaffolds the Go module/backend).
+This repo is the **frontend extension** (`rsvpexpress`) — an Nx workspace with an
+Angular + Ionic app that mounts the extension (the `contract` / `internal` /
+`shared` library triad) on the standard Sneat app shell (auth, spaces, UI). It was
+scaffolded from [`sneat-ext-template`](https://github.com/sneat-co/sneat-ext-template).
+
+**Spec:** [`eventus/mini-products/rsvp-express`](https://github.com/sneat-co/backstage/tree/main/spec/features/eventus/mini-products/rsvp-express)
+in `sneat-co/backstage`.
+
+> **Status:** scaffold only. The placeholder pages under
+> `libs/extensions/rsvpexpress/shared` are inherited template demo content
+> (lists), not yet the RSVP occasion/response surfaces. The contract surface
+> (`*-ext` TypeSpec) and the `sneat-go` backend are not wired yet — both are
+> gated on the contract/response-schema design the spec defers to plan-time.
 
 ## Stack
 
@@ -20,29 +32,13 @@ It is the frontend counterpart to [`sneat-mod-template`](https://github.com/snea
 
 ```
 apps/
-  rsvpexpress-app/        # the Ionic app (composition root)
+  rsvpexpress-app/        # the Ionic app (composition root + e2e harness)
   rsvpexpress-app-e2e/    # Playwright e2e
 libs/extensions/rsvpexpress/
   contract/            # @sneat/extension-rsvpexpress-contract  — tokens & DTOs
   internal/            # @sneat/extension-rsvpexpress-internal   — service impls + provideRsvpexpressInternal()
   shared/              # @sneat/extension-rsvpexpress-shared     — pages/components
 ```
-
-## Create a new extension
-
-Clone this template into your target repo, then run the rename script with your
-extension id (a single lowercase token):
-
-```sh
-./customize.sh gameboard
-pnpm install                       # reconcile the renamed workspace packages
-pnpm exec nx build gameboard-app   # verify
-```
-
-`customize.sh` renames `template → <id>` across the workspace (app, libs,
-package names, symbols, selectors, `appId`/title) **without** corrupting Angular
-keywords like `templateUrl`, inline `template:`, or `<ng-template>`. It removes
-itself when done.
 
 ## Develop
 
@@ -51,12 +47,15 @@ pnpm install
 pnpm exec nx serve rsvpexpress-app          # dev server
 pnpm exec nx build rsvpexpress-app          # production build -> dist/apps/rsvpexpress-app/browser
 pnpm exec nx run-many -t lint test build
+pnpm exec nx e2e rsvpexpress-app-e2e        # end-to-end smoke tests
 ```
 
 ## Notes
 
-- The app's `appId` is cast `as SneatApp` because the placeholder id isn't in
-  `@sneat/core`'s `SneatApp` union. Once your id is registered (or `SneatApp`
+- The app's `appId` is cast `as SneatApp` because the `rsvpexpress` id isn't in
+  `@sneat/core`'s `SneatApp` union yet. Once the id is registered (or `SneatApp`
   accepts any string), the cast can be dropped.
 - Dependency updates are managed by Renovate via `.github/renovate.json`
   (`extends: github>sneat-co/sneat-renovate-nx`).
+</content>
+</invoke>
