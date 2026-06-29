@@ -1,0 +1,63 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+  examples: string;
+  href: string;
+  cta?: string;
+  external?: boolean;
+}
+
+const { icon, title, examples, href, cta = "Create", external = false } =
+  Astro.props;
+const target = external ? "_blank" : undefined;
+const rel = external ? "noopener" : undefined;
+const hasNote = Astro.slots.has("note");
+---
+
+<article class="event-card">
+  <span class="icon" aria-hidden="true">{icon}</span>
+  <h3>{title}</h3>
+  <p class="examples">{examples}</p>
+  {hasNote && (
+    <div class="note"><slot name="note" /></div>
+  )}
+  <a class="btn btn-primary cta" href={href} target={target} rel={rel}>
+    {cta} →
+  </a>
+</article>
+
+<style>
+  .event-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--rsvp-radius);
+    padding: var(--space-3);
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .icon {
+    font-size: 2.4rem;
+  }
+  h3 {
+    font-size: 1.25rem;
+    margin: 0.6rem 0 0.3rem;
+  }
+  .examples {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0 0 0.6rem;
+  }
+  .note {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.85rem;
+  }
+  /* margin-top:auto pins the CTA to the bottom so both cards' buttons align */
+  .cta {
+    margin-top: auto;
+  }
+</style>

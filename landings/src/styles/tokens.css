@@ -1,0 +1,32 @@
+/*
+ * RSVP.express design tokens — "festive & warm".
+ * Its own identity, deliberately distinct from GameBoard's dark scoreboard theme.
+ */
+:root {
+  /* Brand — warm coral→amber */
+  --rsvp-coral: #ff7a59;          /* primary — CTAs, accents */
+  --rsvp-coral-strong: #f2613c;   /* hover / shade */
+  --rsvp-amber: #ffb347;
+  --rsvp-ink: #3a1d12;            /* primary text + footer */
+  --rsvp-muted: #9a6a48;          /* muted text */
+
+  /* Chrome */
+  --rsvp-bg: #fffdfa;             /* page background */
+  --rsvp-surface: #ffffff;        /* cards */
+  --rsvp-soft: #fff7f0;           /* alt section */
+  --rsvp-hero-1: #fff3e6;         /* hero gradient top */
+  --rsvp-hero-2: #ffe7d1;         /* hero gradient bottom */
+  --rsvp-border: #f0e3d6;
+  --rsvp-danger: #d64545;
+
+  /* GameBoard.live partner mark — brand colors deepened for our light bg */
+  --gb-g: #16a36e;
+  --gb-b: #5b7fd6;
+  --gb-live: #d64545;
+
+  /* Type & shape */
+  --rsvp-font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --rsvp-radius: 16px;
+  --rsvp-radius-pill: 999px;
+  --rsvp-shadow: 0 10px 26px rgba(58, 29, 18, 0.14);
+}

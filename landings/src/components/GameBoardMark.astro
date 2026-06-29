@@ -1,0 +1,46 @@
+---
+// GameBoard.live partner mark — colored wordmark (no dark backboard),
+// brand colors deepened for the light warm background. Treatment "C".
+---
+
+<a
+  class="gb-mark"
+  href="https://gameboard.live"
+  target="_blank"
+  rel="noopener"
+  aria-label="GameBoard.live (opens in a new tab)"
+  ><span class="g">G</span>ame<span class="b">B</span>oard<span
+    class="dot"
+    aria-hidden="true"></span><span class="live">live</span></a
+>
+
+<style>
+  .gb-mark {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 800;
+    color: var(--rsvp-ink);
+    white-space: nowrap;
+  }
+  .gb-mark:hover {
+    text-decoration: none;
+    opacity: 0.82;
+  }
+  .gb-mark .g {
+    color: var(--gb-g);
+  }
+  .gb-mark .b {
+    color: var(--gb-b);
+  }
+  .gb-mark .live {
+    color: var(--gb-live);
+  }
+  .gb-mark .dot {
+    display: inline-block;
+    width: 0.34em;
+    height: 0.34em;
+    border-radius: 50%;
+    background: var(--gb-live);
+    margin-inline: 0.28em;
+  }
+</style>
