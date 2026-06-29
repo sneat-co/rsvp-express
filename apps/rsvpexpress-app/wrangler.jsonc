@@ -15,10 +15,13 @@
     // Deep links like /app/occasion/123 are client-routed: serve the SPA shell
     // (index.html) for any path that isn't a built asset.
     "not_found_handling": "single-page-application"
-  }
-  // Production routing (requires the rsvp.express zone + CLOUDFLARE_* secrets):
-  // bind this worker to "rsvp.express/app/*" so the landing (zone root) and the
-  // app (/app/*) share one origin. Added once the custom domain is re-bound
-  // (it was dropped in a recent commit); until then deploys go to workers.dev.
-  // "routes": [{ "pattern": "rsvp.express/app/*", "zone_name": "rsvp.express" }]
+  },
+  // Bind this worker to the /app/* path of the live rsvp.express zone so the
+  // landing (zone root) and the app share one origin and the landing's
+  // "/app/new-occasion" link resolves here. The more-specific /app/* route wins
+  // over the landing's zone-root binding. (The canonical entry is /app/… ; a
+  // bare /app with no trailing slash stays with the landing.)
+  "routes": [
+    { "pattern": "rsvp.express/app/*", "zone_name": "rsvp.express" }
+  ]
 }
