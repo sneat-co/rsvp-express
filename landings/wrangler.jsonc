@@ -4,5 +4,8 @@
   "compatibility_date": "2026-06-23",
   "assets": {
     "directory": "./dist"
-  }
+  },
+  "routes": [
+    { "pattern": "rsvp.express", "custom_domain": true }
+  ]
 }
