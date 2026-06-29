@@ -7,10 +7,12 @@
 ## Overview
 
 The public marketing landing page for **RSVP.express** — the first page a cold
-visitor sees at `https://rsvp.express`. It is a standalone, static, SEO-optimized
-marketing site, **separate** from the authenticated Ionic app (the `rsvp-express`
-Nx workspace). Its job: pitch the product to a prospective **host** and drop them
-into the create flow in one tap.
+visitor sees at `https://rsvp.express`. It is a static, SEO-optimized marketing
+site with its **own self-contained build**, co-located in **this** repo as a
+`landings/` folder (mirroring `sneat-co/gameboard`, whose monorepo holds both
+`frontend/` and a standalone `landings/` Astro site) — a separate build from the
+authenticated Ionic app, in the same repo. Its job: pitch the product to a
+prospective **host** and drop them into the create flow in one tap.
 
 This is distinct from the **in-product home page** (the signed-in host's
 event-type chooser + "my occasions" list), which is specced separately at
@@ -27,9 +29,12 @@ hand off to that app.
 
 ## Tech stack
 
-Mirror the **GameBoard.live** marketing site (`sneat-co/gameboard-live`) tooling,
+Mirror the **GameBoard** `landings/` tooling (`sneat-co/gameboard/landings`),
 with RSVP.express's own visual identity:
 
+- **Location:** `landings/` folder in this repo, a self-contained build with its
+  own `package.json`, `astro.config.mjs`, `wrangler.jsonc`, and
+  `pnpm-workspace.yaml` — decoupled from the Angular/Nx app build.
 - **Astro 5**, `output: "static"`, `site: "https://rsvp.express"`
 - **`@astrojs/sitemap`** for `sitemap-index.xml`
 - **TypeScript** (strict), **pnpm**
@@ -132,9 +137,18 @@ product using its **brand colors but no dark backboard** ("colored wordmark"):
 
 ## App hand-off seam
 
-CTAs and "Sign in" deep-link into the app's create flow. Exact target URL is an
-open decision (subdomain vs path) — mirror GameBoard's "landing + app on one
-host" preview pattern (Caddyfile) for local full-site preview.
+CTAs and "Sign in" deep-link into the app under a **path** (`/app/...`),
+mirroring GameBoard (its landing links to `/app/new-game`; Caddy reverse-proxies
+the Astro landing and the Angular app onto one host). Concretely:
+
+- **Personal celebration** card → `/app/new-occasion?vertical=personal` (the
+  rsvp-express app's create flow).
+- **Game / sport** card → **external** hand-off to GameBoard.live's new-game flow
+  (`https://gameboard.live/...`), since GameBoard owns the game happening.
+- **Sign in** → `/app`.
+
+A `dev.sh` + `Caddyfile` provide the local "landing + app on one host"
+(`rsvp.express.localhost`) full-site preview, as in `gameboard/dev.sh`.
 
 ## Out of scope (v1)
 
@@ -146,15 +160,18 @@ host" preview pattern (Caddyfile) for local full-site preview.
   until there's content).
 - **No blog.**
 
-## Open decisions
+## Resolved decisions
 
-1. **Repo location** — separate repo (e.g. `sneat-co/rsvp-express-www`, matching
-   how GameBoard keeps `gameboard-live` standalone) **vs** a folder/app inside
-   this Nx workspace. *Lean: separate repo*, to keep the static marketing site
-   decoupled from the app build.
-2. **App hand-off URL** — `app.rsvp.express` subdomain vs `rsvp.express/app` path.
-3. **GameBoard.live colors** — confirmed: **deepened-for-contrast** variant
-   (`#16a36e` / `#5b7fd6`), not the native dark-canvas mint/blue.
+1. **Repo location** → **`landings/` folder in this repo** (self-contained Astro
+   build), mirroring `sneat-co/gameboard` (which holds both `frontend/` and a
+   standalone `landings/`). Not a separate repo. Keeps the marketing site in one
+   place while its build stays decoupled from the Angular/Nx app.
+2. **App hand-off URL** → **path-based `/app`** (e.g.
+   `/app/new-occasion?vertical=personal`), as GameBoard does (`/app/new-game`),
+   with a Caddy "landing + app on one host" local preview. The Game vertical is
+   the one exception: it hands off **externally** to `gameboard.live`.
+3. **GameBoard.live colors** → **deepened-for-contrast** variant (`#16a36e` /
+   `#5b7fd6` / `#d64545`), not the native dark-canvas mint/blue.
 
 ## Approved decisions (from brainstorming)
 
