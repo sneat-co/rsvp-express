@@ -113,10 +113,15 @@ family space lands on the eventus create form at the expected URL.
 **Status:** planning
 
 The redirect on successful create is owned by the eventus `CreateEventPageComponent`
-(→ `space/family/:spaceID/events/:eventID`); add an integration test (faking
-`EVENTUS_EVENT_SERVICE.createEvent` to return an id) asserting the host lands on
-the host-view URL with the on-ramp absent from history, proving the reused chain
-is wired correctly in this app.
+(→ `space/family/:spaceID/events/:eventID`) and tested in the eventus engine; that
+page is library-internal (the `@sneat/extension-eventus-shared` public API exports
+only `eventusRoutes`, `EventusSpaceMenuComponent`, `RsvpPageComponent`). What this
+app must guarantee is that the reused engine provides BOTH ends of the hop, so the
+redirect target is never an orphan — add an integration test against the public
+`eventusRoutes` asserting both `events/new` (the on-ramp's target) and
+`events/:eventID` (the host view) resolve. Combined with the on-ramp test
+(forwards to `events/new` with `replaceUrl`), this verifies the reused chain is
+wired correctly here.
 
 ### Task 7: Stand up app hosting + deploy & verify
 
