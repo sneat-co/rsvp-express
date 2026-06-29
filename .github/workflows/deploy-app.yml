@@ -1,0 +1,47 @@
+name: Deploy app (Cloudflare)
+
+# Manual deploy of the rsvpexpress Angular SPA (apps/rsvpexpress-app/) to
+# Cloudflare (Workers static assets, worker "rsvp-express-app"), served under the
+# /app/ path so the landing's "/app/new-occasion" link resolves to it.
+# Manual (workflow_dispatch) on purpose: it requires the CLOUDFLARE_* repository
+# secrets (the same ones deploy-landings.yml uses), so it must not run
+# automatically until those are set. Once the secrets exist (and the rsvp.express
+# zone is bound + the route uncommented in wrangler.jsonc), switch the trigger to
+# `push: branches: [main]` (with `paths: [apps/rsvpexpress-app/**, libs/**]`).
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm + Node
+        uses: sneat-co/cicd/actions/setup-pnpm-node@main
+
+      - name: Build (base-href=/app/)
+        run: pnpm exec nx build rsvpexpress-app --base-href=/app/
+
+      - name: Assemble Cloudflare assets under /app/
+        # Nest the build under app/ so every asset is served at /app/*, and copy
+        # the shell to the assets root so the SPA fallback serves it for deep
+        # links. Both index.html copies carry <base href="/app/">.
+        run: |
+          out=dist/apps/rsvpexpress-app
+          rm -rf "$out/cf"
+          mkdir -p "$out/cf/app"
+          cp -r "$out/browser/." "$out/cf/app/"
+          cp "$out/browser/index.html" "$out/cf/index.html"
+
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config apps/rsvpexpress-app/wrangler.jsonc

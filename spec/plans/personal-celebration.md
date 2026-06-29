@@ -38,7 +38,7 @@ in a separate phase.
 
 **Verifies:** personal-celebration#ac:engine-mounted
 **Depends-On:** —
-**Status:** planning
+**Status:** complete
 
 Add `@sneat/extension-eventus-contract`, `-internal`, and `-shared` (`^0.0.1`)
 to `apps/rsvpexpress-app` and raise the app's `@sneat/*` deps from the `0.9.0`
@@ -52,7 +52,7 @@ didn't break the existing app.
 
 **Verifies:** personal-celebration#ac:engine-mounted
 **Depends-On:** 1
-**Status:** planning
+**Status:** complete
 
 Rewrite `apps/rsvpexpress-app/src/app/space/rsvpexpress-space.routes.ts` to
 mirror eventus-app's `eventusSpaceRoutes`: a `providers: [SpaceComponentBaseParams]`
@@ -69,7 +69,7 @@ resolves the eventus page.
 
 **Verifies:** personal-celebration#ac:on-ramp-routes-without-duplicate-form, personal-celebration#ac:signed-out-routes-through-signin
 **Depends-On:** 2
-**Status:** planning
+**Status:** complete
 
 Add a `new-occasion` route + `NewOccasionPageComponent` (OnPush, signal-driven)
 that reads `vertical=personal`, renders a lightweight "setting up…" surface (no
@@ -83,7 +83,7 @@ form of its own.
 
 **Verifies:** personal-celebration#ac:creates-in-family-space
 **Depends-On:** 2
-**Status:** planning
+**Status:** complete
 
 Add a `resolveFamilySpace()` helper that reads the signed-in user's space briefs
 (via `@sneat/space-services`/auth) and selects the host's `family` space — exactly
@@ -96,7 +96,7 @@ selection is deterministic and the empty case never dead-ends.
 
 **Verifies:** personal-celebration#ac:lands-on-eventus-create-form
 **Depends-On:** 3, 4
-**Status:** planning
+**Status:** complete
 
 Once auth + family space resolve, `NewOccasionPageComponent` navigates to
 `['/space', 'family', spaceID, 'events', 'new']` with `replaceUrl: true` (so Back
@@ -110,7 +110,7 @@ family space lands on the eventus create form at the expected URL.
 
 **Verifies:** personal-celebration#ac:create-redirects-to-host-view
 **Depends-On:** 5
-**Status:** planning
+**Status:** complete
 
 The redirect on successful create is owned by the eventus `CreateEventPageComponent`
 (→ `space/family/:spaceID/events/:eventID`) and tested in the eventus engine; that
@@ -127,7 +127,7 @@ wired correctly here.
 
 **Verifies:** personal-celebration#ac:on-ramp-routes-without-duplicate-form
 **Depends-On:** 5
-**Status:** planning
+**Status:** complete
 
 Set Angular `baseHref: /app/` on the app build; add
 `apps/rsvpexpress-app/wrangler.jsonc` (Cloudflare Workers static assets, SPA
