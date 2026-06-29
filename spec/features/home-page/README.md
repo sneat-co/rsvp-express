@@ -5,10 +5,11 @@ status: Draft
 
 # Feature: RSVP.express Home Page
 
+> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/home-page?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/home-page?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/home-page?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/home-page?op=request-change) |
 **Status:** Draft
 **Date:** 2026-06-29
 **Owner:** alex
-**Source Ideas:** rsvp-express, eventus
+**Source Ideas:** rsvp-express-homepage
 **Supersedes:** —
 
 > The product **front door** for RSVP.express: the screen a host lands on to

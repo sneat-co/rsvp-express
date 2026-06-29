@@ -54,3 +54,4 @@ vitest.config.*.timestamp*
 .nx/self-healing
 __screenshots__/
 .superpowers/
+specscore.local.yaml
