@@ -16,6 +16,14 @@ describe('appRoutes', () => {
     expect(typeof root?.data?.['authGuardPipe']).toBe('function');
   });
 
+  it('exposes the new-occasion on-ramp anonymously (not auth-guarded)', () => {
+    const onRamp = appRoutes.find((r) => r.path === 'new-occasion');
+    expect(onRamp).toBeDefined();
+    expect(typeof onRamp?.loadComponent).toBe('function');
+    // Anonymous-first: the page gates sign-in itself, so the route has no guard.
+    expect(onRamp?.canActivate).toBeUndefined();
+  });
+
   it('mounts the space-scoped routes lazily', () => {
     const space = appRoutes.find(
       (r) => r.path === 'space/:spaceType/:spaceID',
