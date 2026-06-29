@@ -1,7 +1,7 @@
 name: Deploy landings (Cloudflare)
 
 # Manual deploy of the Astro landing site (landings/) to Cloudflare
-# (Workers static assets, worker "rsvpexpress-landing") at the rsvp.express root.
+# (Workers static assets, worker "rsvp-express") at the rsvp.express root.
 # Manual (workflow_dispatch) on purpose: it requires the CLOUDFLARE_*
 # repository secrets, so it must not run automatically until those are set.
 # Once the secrets exist, switch the trigger to `push: branches: [main]`
