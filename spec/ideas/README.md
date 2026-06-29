@@ -10,7 +10,7 @@ Pre-spec one-pagers. Each Idea is a lint-clean problem-direction-MVP one-pager t
 
 | Idea | Status | Date | Owner | Promotes To |
 |------|--------|------|-------|-------------|
-| [rsvp-express-homepage](rsvp-express-homepage.md) | Specifying | 2026-06-29 | alex | marketing-landing, home-page |
+| [rsvp-express-homepage](rsvp-express-homepage.md) | Specifying | 2026-06-29 | alex | home-page, marketing-landing |
 
 ## Open Questions
 

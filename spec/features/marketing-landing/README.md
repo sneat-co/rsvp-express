@@ -80,11 +80,13 @@ deepened for contrast on the light warm background (`#16a36e` / `#5b7fd6` /
 
 #### REQ: supporting-sections
 
-Below the hero the page MUST include, in order: **How it works** (Create → Invite
-or share → Watch replies → Plans change), **Two ways to start** (the two verticals
-explained), **Why RSVP.express** (benefit tiles incl. **personal & group invites**
-and **cancellations/changes handled**), and a **Footer** (incl. a GameBoard.live
-link). It MUST NOT include a social-proof section or a separate FAQ for v1.
+The page MUST include a **Header** (logo + a **Sign in** link to `/app`) and,
+below the hero, in order: **How it works** (Create → Invite or share → Watch
+replies → Plans change), **Two ways to start** (the two verticals explained),
+**Why RSVP.express** (benefit tiles incl. **personal & group invites** and
+**cancellations/changes handled**), and a **Footer** (incl. a **Sign in** link
+and a **GameBoard.live** link). It MUST NOT include a social-proof section or a
+separate FAQ for v1.
 
 #### REQ: host-gated-guest-anonymous-messaging
 
@@ -121,7 +123,8 @@ NOT imply guests need an account.
 **Given** the `rsvp.express` root,
 **When** a visitor with no account opens it,
 **Then** a static Astro-built page renders (deployed on Cloudflare Pages from the
-`landings/` build) with no auth required.
+`landings/` build) with no auth required, and the build emits a sitemap (via
+`@astrojs/sitemap`) and OpenGraph/Twitter meta tags in the page `<head>`.
 
 ### AC: landing-has-own-brand (verifies REQ:distinct-warm-brand)
 
@@ -136,14 +139,16 @@ geometric sans), visibly distinct from GameBoard's dark theme.
 **When** a visitor views it,
 **Then** two equal-height event-type cards (Personal / Game) with matched,
 bottom-aligned CTAs are the primary action, and choosing one starts creating
-without requiring sign-in on the landing.
+without requiring sign-in on the landing. The hero displays the headline
+"Know who's coming. In seconds." and a subhead naming the group-chat chase.
 
 ### AC: personal-and-game-route-correctly (verifies REQ:personal-vs-game-routing)
 
 **Given** the two hero cards,
 **When** a visitor picks Personal vs Game,
 **Then** Personal opens `/app/new-occasion?vertical=personal` and Game hands off
-to `gameboard.live`'s new-game flow.
+to `gameboard.live`'s new-game flow (the exact GameBoard new-game URL is to be
+confirmed with GameBoard.live — see Open Questions).
 
 ### AC: gameboard-shown-as-colored-wordmark (verifies REQ:gameboard-cobranding)
 
@@ -156,8 +161,10 @@ to `gameboard.live`'s new-game flow.
 
 **Given** the landing below the hero,
 **When** it is scrolled,
-**Then** How it works, Two ways to start, Why (incl. personal/group invites +
-cancellations handled), and Footer appear — and no social-proof or FAQ section.
+**Then** a Header (with a Sign in link to `/app`), How it works, Two ways to
+start, Why (incl. personal/group invites + cancellations handled), and a Footer
+(incl. a Sign in link and a GameBoard.live link) appear — and no social-proof or
+FAQ section.
 
 ### AC: messaging-matches-account-model (verifies REQ:host-gated-guest-anonymous-messaging)
 
@@ -178,9 +185,16 @@ login-gated, and never implies guests must sign up.
 
 ## Open Questions
 
-- **Early-access vs live create.** Whether v1 CTAs go straight into `/app` create
-  or to an interim early-access capture (GameBoard's `landings/` uses an
-  early-access form) — depends on app readiness at launch.
+- **Exact GameBoard new-game URL.** The Game card hands off to GameBoard.live's
+  new-game flow; the precise target URL/handshake is owned jointly with
+  GameBoard.live and to be confirmed (the `home-page` feature flags the same
+  return-path question). Until confirmed, the Game CTA links to the
+  `gameboard.live` root.
+- **Early-access fallback (deferred, not open).** v1 routes the Personal CTA to
+  `/app/new-occasion?vertical=personal` per REQ:personal-vs-game-routing. *If* the
+  app create flow is not live at launch, swapping to an interim early-access
+  capture (as GameBoard's `landings/` does) is a deploy-time fallback — it does
+  not change the spec'd behavior.
 
 ---
 *This document follows the https://specscore.md/feature-specification*

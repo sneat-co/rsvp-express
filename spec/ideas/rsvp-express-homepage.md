@@ -8,7 +8,7 @@ status: Specifying
 **Status:** Specifying
 **Date:** 2026-06-29
 **Owner:** alex
-**Promotes To:** marketing-landing, home-page
+**Promotes To:** home-page, marketing-landing
 **Supersedes:** —
 **Related Ideas:** —
 
