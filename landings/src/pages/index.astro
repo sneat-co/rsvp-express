@@ -1,0 +1,225 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EventTypeCard from "../components/EventTypeCard.astro";
+import GameBoardMark from "../components/GameBoardMark.astro";
+
+const steps = [
+  { icon: "📝", title: "Create", text: "Pick an occasion and name it." },
+  {
+    icon: "📣",
+    title: "Invite or share",
+    text: "Open link & QR, or invite people personally or a group.",
+  },
+  {
+    icon: "📊",
+    title: "Watch replies",
+    text: "A live headcount rolls in — no chasing.",
+  },
+  {
+    icon: "🔄",
+    title: "Plans change?",
+    text: "Guests cancel or update; your count stays right.",
+  },
+];
+
+const why = [
+  { icon: "⚡", title: "No app to install" },
+  { icon: "👆", title: "One-tap replies" },
+  { icon: "✉️", title: "Personal & group invites" },
+  { icon: "🔄", title: "Cancellations handled" },
+  { icon: "📱", title: "QR for posters & chats" },
+  { icon: "🆓", title: "Free to start" },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Know who's coming. <span class="accent">In seconds.</span></h1>
+      <p class="lede">
+        Stop chasing replies in the group chat — share one link, watch the
+        headcount roll in.
+      </p>
+
+      <div class="grid grid-2 cards">
+        <EventTypeCard
+          icon="🎉"
+          title="Personal celebration"
+          examples="birthday · anniversary · party · dinner"
+          href="/app/new-occasion?vertical=personal"
+          cta="Create"
+        />
+        <EventTypeCard
+          icon="🏀"
+          title="Game / sport"
+          examples="match · team · game-day roles"
+          href="https://gameboard.live"
+          cta="Create"
+          external={true}
+        >
+          <span slot="note">with <GameBoardMark /></span>
+        </EventTypeCard>
+      </div>
+
+      <p class="microcopy">
+        No app to install · guests reply without an account
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>From idea to headcount in a few taps</h2>
+      </div>
+      <div class="grid grid-4">
+        {steps.map((s) => (
+          <div class="step">
+            <span class="step-icon" aria-hidden="true">{s.icon}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Two ways to start -->
+  <section id="event-types" class="section soft">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">Two ways to start</p>
+        <h2>Pick the occasion — we'll handle the replies</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="vcard">
+          <h3>🎉 Personal celebration</h3>
+          <p>
+            Birthdays, anniversaries, dinners, parties, showers, reunions.
+            Guests reply in one tap — <strong>no account needed</strong>.
+          </p>
+        </article>
+        <article class="vcard">
+          <h3>🏀 Game / sport</h3>
+          <p>
+            Confirm attendance and game-day roles for a match. Powered by{" "}
+            <GameBoardMark /> — feeds the lineup &amp; roles.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">Why RSVP.express</p>
+        <h2>Everything you need to know who's in</h2>
+      </div>
+      <div class="grid grid-3 why">
+        {why.map((w) => (
+          <div class="why-tile">
+            <span aria-hidden="true">{w.icon}</span>
+            <h3>{w.title}</h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section cta-band">
+    <div class="container text-center">
+      <h2>Ready to find out who's coming?</h2>
+      <p>Create your first RSVP — it's free, and your guests need no account.</p>
+      <a class="btn btn-primary" href="/app/new-occasion?vertical=personal"
+        >Create your RSVP</a
+      >
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(
+      135deg,
+      var(--rsvp-hero-1) 0%,
+      var(--rsvp-hero-2) 100%
+    );
+    padding-block: var(--space-5);
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+  }
+  .hero .accent {
+    color: var(--color-accent);
+  }
+  .lede {
+    font-size: 1.15rem;
+    max-width: 46ch;
+    margin-inline: auto;
+    color: var(--rsvp-ink);
+    opacity: 0.82;
+  }
+  .cards {
+    max-width: 560px;
+    margin: var(--space-3) auto 0;
+    align-items: stretch;
+  }
+  .microcopy {
+    margin-top: var(--space-2);
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .step {
+    text-align: center;
+    padding: var(--space-2);
+  }
+  .step-icon {
+    font-size: 2rem;
+    display: block;
+  }
+  .step h3 {
+    font-size: 1.1rem;
+    margin-top: 0.4rem;
+  }
+
+  .vcard {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--rsvp-radius);
+    padding: var(--space-3);
+  }
+  .vcard h3 {
+    font-size: 1.2rem;
+  }
+
+  .why-tile {
+    background: var(--rsvp-hero-1);
+    border-radius: var(--rsvp-radius);
+    padding: var(--space-3);
+    text-align: center;
+  }
+  .why-tile span {
+    font-size: 1.6rem;
+  }
+  .why-tile h3 {
+    font-size: 1rem;
+    margin: 0.4rem 0 0;
+  }
+
+  .cta-band {
+    background: var(--rsvp-soft);
+    text-align: center;
+  }
+  .cta-band .btn {
+    margin-top: var(--space-1);
+  }
+</style>
