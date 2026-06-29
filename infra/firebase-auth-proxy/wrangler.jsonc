@@ -1,0 +1,13 @@
+{
+  // Reverse-proxy worker that forwards Firebase Auth helper paths
+  // (rsvp.express/__/*) to the project's Firebase auth domain, so redirect
+  // sign-in works same-origin. See src/index.js. The /__/* route is more
+  // specific than the landing's zone-root binding, so it wins for those paths.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "rsvp-express-firebase-auth-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-23",
+  "routes": [
+    { "pattern": "rsvp.express/__/*", "zone_name": "rsvp.express" }
+  ]
+}
