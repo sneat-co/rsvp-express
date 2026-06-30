@@ -29,8 +29,13 @@ import { filter, map } from 'rxjs';
         <ion-menu menuId="mainMenu" contentId="main" #menu>
           <ion-header>
             <ion-toolbar color="light">
-              <ion-title [routerLink]="'/'" tappable (click)="menu.close()">
-                Rsvpexpress.app
+              <ion-title class="brand">
+                <!-- Site root lives OUTSIDE the app's /app/ base href, so it must
+                     be a plain href="/" (a routerLink would resolve to /app/). -->
+                <a href="/" (click)="menu.close()">RSVP.express</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <!-- App root: routerLink is base-href-aware → renders /app/. -->
+                <a routerLink="/" (click)="menu.close()">App</a>
               </ion-title>
             </ion-toolbar>
           </ion-header>
@@ -45,6 +50,19 @@ import { filter, map } from 'rxjs';
         <ion-router-outlet id="main" />
       </ion-split-pane>
     </ion-app>
+  `,
+  styles: `
+    .brand a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .brand a:hover {
+      text-decoration: underline;
+    }
+    .brand .sep {
+      margin: 0 0.4rem;
+      opacity: 0.5;
+    }
   `,
   imports: [
     IonApp,

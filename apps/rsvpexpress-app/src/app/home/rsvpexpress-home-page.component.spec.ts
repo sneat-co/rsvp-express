@@ -46,4 +46,18 @@ describe('RsvpexpressHomePageComponent', () => {
     expect(host.querySelector('sneat-spaces-card')).toBeTruthy();
     expect(host.querySelector('sneat-spaces-list')).toBeTruthy();
   });
+
+  it('shows a "RSVP.express / App" breadcrumb with RSVP.express → site root', () => {
+    const fixture = TestBed.createComponent(RsvpexpressHomePageComponent);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const links = Array.from(host.querySelectorAll('ion-title a'));
+    const texts = links.map((a) => a.textContent?.trim());
+    expect(texts).toContain('RSVP.express');
+    expect(texts).toContain('App');
+    // RSVP.express must be a plain href="/" so it escapes the app's /app/ base
+    // href to the real site root (a routerLink would resolve back to /app/).
+    const siteLink = links.find((a) => a.textContent?.trim() === 'RSVP.express');
+    expect(siteLink?.getAttribute('href')).toBe('/');
+  });
 });
