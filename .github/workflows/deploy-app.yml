@@ -24,6 +24,12 @@ jobs:
 
       - name: Setup pnpm + Node
         uses: sneat-co/cicd/actions/setup-pnpm-node@main
+        with:
+          # The Nx app build runs at the repo root, where package.json and
+          # pnpm-lock.yaml live. Without this, the shared action defaults to
+          # `frontend/`, whose pnpm-lock.yaml doesn't exist, so setup-node's
+          # pnpm cache step fails ("Some specified paths were not resolved").
+          working-directory: .
 
       - name: Build (base-href=/app/)
         run: pnpm exec nx build rsvpexpress-app --base-href=/app/
@@ -43,5 +49,8 @@ jobs:
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Account id lives in a repo/org variable (same source deploy-landings.yml
+          # uses); it is not a secret. Passing it explicitly avoids wrangler's
+          # /memberships auto-detect, which a scoped API token can't do.
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy --config apps/rsvpexpress-app/wrangler.jsonc

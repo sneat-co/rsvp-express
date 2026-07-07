@@ -10,6 +10,7 @@ allowBuilds:
   nx: true
   protobufjs: true
   unrs-resolver: true
+  workerd: true
 minimumReleaseAgeExclude:
   - '@sneat/*'
 onlyBuiltDependencies:
@@ -24,3 +25,4 @@ onlyBuiltDependencies:
   - nx
   - protobufjs
   - unrs-resolver
+  - workerd
