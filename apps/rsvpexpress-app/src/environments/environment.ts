@@ -27,4 +27,7 @@ export const rsvpexpressAppEnvironmentConfig: IEnvironmentConfig =
     // Full-page redirect sign-in is the robust default for a freshly-deployed
     // domain. BaseAppComponent completes it via getRedirectResult().
     signInMethod: 'redirect',
+    // GA4 for the rsvp.express domain. Activates provideSneatAnalytics
+    // (gtag backend) auto-wired via get-standard-sneat-providers.
+    googleAnalytics: { measurementId: 'G-6G8K6XDTPZ' },
   });
