@@ -49,5 +49,8 @@ jobs:
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Account id lives in a repo/org variable (same source deploy-landings.yml
+          # uses); it is not a secret. Passing it explicitly avoids wrangler's
+          # /memberships auto-detect, which a scoped API token can't do.
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy --config apps/rsvpexpress-app/wrangler.jsonc
