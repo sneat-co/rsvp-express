@@ -9,11 +9,6 @@
 
 const base = (process.argv[2] || 'https://rsvp.express').replace(/\/$/, '');
 
-const failures = [];
-const check = (cond, msg) => {
-  if (!cond) failures.push(msg);
-};
-
 async function get(path, redirect = 'follow') {
   const res = await fetch(base + path, { redirect });
   const body = res.status < 400 ? await res.text() : '';
@@ -23,18 +18,45 @@ async function get(path, redirect = 'follow') {
 const isLanding = (b) => /RSVP/i.test(b) && !/<rsvpexpress-root>/.test(b);
 const isAppShell = (b) => /<rsvpexpress-root>/.test(b);
 
+async function runChecks() {
+  const failures = [];
+  const check = (cond, msg) => {
+    if (!cond) failures.push(msg);
+  };
+
+  // --- Landing (reserved public paths) ---
+  const home = await get('/');
+  check(home.status === 200, `GET / → ${home.status}, want 200`);
+  check(isLanding(home.body), 'GET / should render the landing (RSVP.express home)');
+
+  // --- Root-mounted app (application deep links) ---
+  for (const path of ['/login', '/my']) {
+    const r = await get(path);
+    check(r.status === 200, `GET ${path} → ${r.status}, want 200 (app shell)`);
+    check(isAppShell(r.body), `GET ${path} should serve the <rsvpexpress-root> app shell`);
+  }
+  return failures;
+}
+
+// Retry: a fresh deploy's assets/version take a few seconds to propagate across
+// the edge, so an immediate probe can 404 a just-uploaded asset. Retry the whole
+// suite before declaring failure.
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const MAX_ATTEMPTS = 6;
+const DELAY_MS = 10_000;
+
 console.log(`Smoke: ${base}`);
-
-// --- Landing (reserved public paths) ---
-const home = await get('/');
-check(home.status === 200, `GET / → ${home.status}, want 200`);
-check(isLanding(home.body), 'GET / should render the landing (RSVP.express home)');
-
-// --- Root-mounted app (application deep links) ---
-for (const path of ['/login', '/my']) {
-  const r = await get(path);
-  check(r.status === 200, `GET ${path} → ${r.status}, want 200 (app shell)`);
-  check(isAppShell(r.body), `GET ${path} should serve the <rsvpexpress-root> app shell`);
+let failures = [];
+for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  failures = await runChecks();
+  if (!failures.length) break;
+  if (attempt < MAX_ATTEMPTS) {
+    console.log(
+      `Attempt ${attempt}/${MAX_ATTEMPTS} failed (${failures.length}) — ` +
+        `retrying in ${DELAY_MS / 1000}s (edge propagation)…`,
+    );
+    await sleep(DELAY_MS);
+  }
 }
 
 if (failures.length) {
