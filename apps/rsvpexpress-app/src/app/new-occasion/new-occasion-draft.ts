@@ -1,9 +1,9 @@
-// Draft persistence for the anonymous-first /new-occasion form.
+// Draft persistence for the form-first /new-occasion page.
 //
-// When submit has to bounce through interactive sign-in (only when invisible
-// anonymous sign-in is unavailable), the visitor's filled-in form must survive
-// the full-page login redirect. sessionStorage is per-tab and survives the
-// same-tab redirect round-trip; it is cleared on successful create.
+// Design: sign-up at submit (see docs/anonymous-flow.md). A signed-out
+// visitor's filled-in form must survive the full-page login round-trip.
+// sessionStorage is per-tab and survives the same-tab redirect; the draft is
+// restored on return and cleared on successful create.
 export interface INewOccasionDraft {
   readonly title: string;
   readonly start: string;

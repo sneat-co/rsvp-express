@@ -23,11 +23,11 @@ test('app boots and redirects unauthenticated user to login', async ({
   );
 });
 
-// Founder feedback 2026-07-09: the landing CTAs must lead to a form an
-// anonymous user can fill — NOT to the login page. /new-occasion is that
-// form (anonymous-first, form-first); identity is resolved invisibly at
-// submit time. See docs/anonymous-flow.md.
-test('anonymous visitor lands directly on the create-occasion form (no login redirect)', async ({
+// Founder decision 2026-07-09: the landing CTAs must lead to a form an
+// unauthenticated visitor can fill — NOT to the login page. /new-occasion is
+// that form (form-first); sign-up happens at submit, with the draft preserved
+// across the login round-trip. See docs/anonymous-flow.md.
+test('anonymous visitor lands directly on the create-occasion form (no redirect until submit)', async ({
   page,
 }) => {
   const pageErrors: string[] = [];
@@ -45,6 +45,9 @@ test('anonymous visitor lands directly on the create-occasion form (no login red
 
   // Crucially: we are still on the form — never bounced to /login.
   expect(new URL(page.url()).pathname).toBe('/new-occasion');
+
+  // No no-account promises: publishing requires signing in (draft is saved).
+  await expect(page.locator('body')).not.toContainText('No account needed');
 
   expect(pageErrors, `uncaught page errors:\n${pageErrors.join('\n')}`).toEqual(
     [],

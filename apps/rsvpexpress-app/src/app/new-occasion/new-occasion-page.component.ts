@@ -4,9 +4,9 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { signInAnonymously } from '@angular/fire/auth';
 import {
   IonBackButton,
   IonButton,
@@ -23,12 +23,7 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/angular/standalone';
-import {
-  ISneatUserState,
-  SneatAuthStateService,
-  SneatUserService,
-  UserRecordService,
-} from '@sneat/auth-core';
+import { ISneatUserState, SneatUserService } from '@sneat/auth-core';
 import {
   EVENTUS_EVENT_SERVICE,
   ICreateEventRequest,
@@ -44,31 +39,27 @@ import {
 import { resolveFamilySpaceID } from './resolve-family-space';
 
 // The **Personal celebration** create form (personal-celebration feature) —
-// the anonymous-first entry point for the marketing landing's CTAs
+// the entry point for the marketing landing's CTAs
 // (/new-occasion?vertical=personal).
 //
-// Anonymous-first, form-first: the route is NOT auth-guarded and the form
+// Design: **form-first, sign-up at submit** (founder decision, 2026-07-09 —
+// see docs/anonymous-flow.md). The route is NOT auth-guarded and the form
 // renders immediately for everyone — a first-time visitor types their
-// celebration with zero friction. All identity/space plumbing happens at
-// submit time, invisibly when the platform allows it:
+// celebration with zero friction. Publishing requires a real account: on
+// submit a signed-out visitor's draft is saved (sessionStorage) and they are
+// routed to /login to sign in or sign up; on return the draft is restored and
+// they publish. There is no anonymous-auth path — rejected on principle
+// (real users, real graph).
 //
-//   submit → ensureFamilySpace():
-//     already signed in + family space        → use it
-//     signed out                              → signInAnonymously()
-//     signed in but no user record / spaces   → init_user_record (backend also
-//                                               creates default family+private
-//                                               spaces)
-//     record exists but no family space       → spaces/create_space {family}
-//   → createEvent(familySpaceID) → /space/family/:id/events/:eventID
-//
-// Only if invisible anonymous sign-in is unavailable (Firebase Anonymous
-// provider disabled, or the backend rejects account-less users) does the page
-// fall back to interactive /login — saving the visitor's draft first and
-// restoring it when they return (login page treats the URL fragment as the
-// post-login redirect target).
-//
-// See docs/anonymous-flow.md for the full flow map and the platform work that
-// makes the anonymous path first-class.
+//   submit → signed out → save draft → /login#/new-occasion
+//                          "Sign in to publish — your celebration is saved."
+//          → signed in  → ensureFamilySpace():
+//                family space on the user record → use it
+//                record with spaces but no family → spaces/create_space
+//                no record yet (fresh sign-up)    → wait for the platform's
+//                    automatic init_user_record (creates the default
+//                    family+private spaces), create_space as last resort
+//          → createEvent(familySpaceID) → /space/family/:id/events/:eventID
 @Component({
   selector: 'rsvpexpress-new-occasion-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -176,17 +167,16 @@ import { resolveFamilySpaceID } from './resolve-family-space';
         }
         {{ submitLabel() }}
       </ion-button>
-      <ion-note class="ion-padding-start">
-        No account needed — you can sign up later to manage your celebrations
-        from any device.
-      </ion-note>
+      @if (signedOut()) {
+        <ion-note class="ion-padding-start">
+          Sign in to publish — your celebration is saved.
+        </ion-note>
+      }
     </ion-content>
   `,
 })
 export class NewOccasionPageComponent {
   private readonly userService = inject(SneatUserService);
-  private readonly authStateService = inject(SneatAuthStateService);
-  private readonly userRecordService = inject(UserRecordService);
   private readonly spaceService = inject(SpaceService);
   private readonly eventService = inject(EVENTUS_EVENT_SERVICE);
   private readonly router = inject(Router);
@@ -202,10 +192,12 @@ export class NewOccasionPageComponent {
   protected readonly submitting = signal(false);
   protected readonly submitLabel = signal('Create celebration');
   protected readonly error = signal<string | undefined>(undefined);
+  // Drives the intentional sign-in handoff note under the submit button.
+  protected readonly signedOut = signal(false);
 
   constructor() {
-    // Returning from an interactive sign-in round-trip? Restore the draft the
-    // visitor had already typed.
+    // Returning from the sign-in round-trip? Restore the draft the visitor had
+    // already typed before they were sent to /login.
     const draft = loadNewOccasionDraft();
     if (draft) {
       this.title = draft.title;
@@ -214,6 +206,9 @@ export class NewOccasionPageComponent {
       this.description = draft.description;
       this.durationMinutes = draft.durationMinutes;
     }
+    this.userService.userState
+      .pipe(takeUntilDestroyed())
+      .subscribe((s) => this.signedOut.set(s?.status === 'notAuthenticated'));
   }
 
   protected get canSubmit(): boolean {
@@ -247,8 +242,8 @@ export class NewOccasionPageComponent {
     try {
       const spaceID = await this.ensureFamilySpace();
       if (!spaceID) {
-        // Invisible sign-in unavailable — fall back to interactive login,
-        // keeping the visitor's work.
+        // Signed out → the intentional sign-up step: keep the visitor's work
+        // and route to login; they return here with the draft restored.
         this.goToLoginKeepingDraft();
         return;
       }
@@ -272,12 +267,12 @@ export class NewOccasionPageComponent {
 
   /**
    * Resolve (creating, if needed) the family space the celebration lives in.
-   * Returns `undefined` only when the visitor is signed out AND invisible
-   * anonymous sign-in is unavailable — the caller then falls back to /login.
+   * Returns `undefined` when the visitor is signed out — the caller then
+   * routes to /login with the draft preserved.
    */
   private async ensureFamilySpace(): Promise<string | undefined> {
     // 1. Wait for Firebase auth to settle (authenticating → yes/no).
-    let state = await this.nextUserState(
+    const state = await this.nextUserState(
       (s) => s.status !== 'authenticating',
       15_000,
     );
@@ -285,20 +280,9 @@ export class NewOccasionPageComponent {
       throw new Error('Authentication state is taking too long to resolve.');
     }
 
-    // 2. Signed out → invisible anonymous sign-in.
-    if (state.status === 'notAuthenticated') {
-      this.submitLabel.set('Getting you set up…');
-      try {
-        await this.signInAnonymously();
-      } catch {
-        // Anonymous provider disabled (auth/admin-restricted-operation) or any
-        // other sign-in failure → interactive login fallback.
-        return undefined;
-      }
-      state = await this.nextUserState((s) => s.status === 'authenticated', 15_000);
-      if (!state) {
-        return undefined;
-      }
+    // 2. Signed out → sign-up step (handled by the caller).
+    if (state.status !== 'authenticated') {
+      return undefined;
     }
 
     // 3. Family space already on the user record?
@@ -314,32 +298,16 @@ export class NewOccasionPageComponent {
     this.submitLabel.set('Preparing your family space…');
 
     // 4. Record with other spaces but no family one → create just the family
-    //    space. (A record fresh from init has family+private by default; this
-    //    branch is for pre-existing ecosystem users.)
+    //    space (pre-existing ecosystem users).
     const spaceCount = Object.keys(withRecord.record?.spaces ?? {}).length;
     if (withRecord.record && spaceCount > 0) {
       return await this.createFamilySpace();
     }
 
-    // 5. No record (or an empty one) → init the user record; the backend also
-    //    creates the default family+private spaces in the same transaction.
-    try {
-      await firstValueFrom(
-        this.userRecordService.initUserRecord(
-          withRecord.user?.isAnonymous
-            ? { names: { fullName: 'Guest' } }
-            : {
-                authProvider: withRecord.user?.providerId,
-                email: withRecord.user?.email || undefined,
-                emailIsVerified: withRecord.user?.emailVerified,
-              },
-        ),
-      );
-    } catch {
-      // The automatic init in SneatUserService may have won the race, or the
-      // backend may not accept account-less users yet — fall through and give
-      // the user-record watcher a chance to deliver a family space anyway.
-    }
+    // 5. Fresh sign-up: the platform's automatic init_user_record (fired by
+    //    SneatUserService on first sign-in) creates the user record AND the
+    //    default family+private spaces — wait for the family space to appear
+    //    on the record.
     familySpaceID = await this.nextFamilySpaceID(20_000);
     if (familySpaceID) {
       return familySpaceID;
@@ -347,11 +315,6 @@ export class NewOccasionPageComponent {
 
     // 6. Last resort: explicit create_space.
     return await this.createFamilySpace();
-  }
-
-  /** Instance seam over the Firebase SDK free function, overridable in tests. */
-  protected signInAnonymously(): Promise<unknown> {
-    return signInAnonymously(this.authStateService.fbAuth);
   }
 
   private async createFamilySpace(): Promise<string> {
@@ -399,7 +362,7 @@ export class NewOccasionPageComponent {
     // the post-login redirect target, mirroring GameBoard.live's new-game).
     void this.router.navigate(['/login'], {
       fragment: '/new-occasion',
-      queryParams: { reason: 'Sign in to create your celebration' },
+      queryParams: { reason: 'Sign in to publish — your celebration is saved' },
     });
   }
 }
