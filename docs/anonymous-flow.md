@@ -99,3 +99,9 @@ persistence lives in `new-occasion-draft.ts`. The eventus space-scoped create
 form (`/space/…/events/new`) stays mounted for in-app use. When platform items
 1–3 land, this page needs no changes; item 3 lets us delete the explicit
 `initUserRecord` call and `signInAnonymously` wrapper here.
+
+## Founder decision (2026-07-09): anonymous sign-in DEFERRED
+
+Concern: anonymous auth risks accumulating unused user records + Guest spaces (graph pollution, analytics distortion). Decision: do NOT enable the Anonymous provider yet. The shipped state (form-first, submit-time login fallback with draft preservation) already fixes the CTA complaint.
+
+Gate to revisit: GA4 funnel data on the submit→login-fallback step. If drop-off there is material, enable anonymous WITH guardrails: submit-time-only sign-in (already how the code works), Firebase 30-day anonymous auto-cleanup toggle, scheduled purge of orphaned user-record+Guest-space pairs, ephemeral-until-claimed marking on Guest spaces, segmented analytics for anonymous cohort. Platform work items 1–4 above stay relevant only if this gate opens.
