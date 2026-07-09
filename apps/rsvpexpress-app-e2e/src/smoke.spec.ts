@@ -23,6 +23,34 @@ test('app boots and redirects unauthenticated user to login', async ({
   );
 });
 
+// Founder feedback 2026-07-09: the landing CTAs must lead to a form an
+// anonymous user can fill — NOT to the login page. /new-occasion is that
+// form (anonymous-first, form-first); identity is resolved invisibly at
+// submit time. See docs/anonymous-flow.md.
+test('anonymous visitor lands directly on the create-occasion form (no login redirect)', async ({
+  page,
+}) => {
+  const pageErrors: string[] = [];
+  page.on('pageerror', (e) => pageErrors.push(String(e)));
+
+  await page.goto('/new-occasion?vertical=personal');
+
+  await expect(page.locator('rsvpexpress-root')).toBeAttached();
+
+  // The create form renders immediately, without any auth gate.
+  await expect(page.locator('ion-input').first()).toBeVisible({
+    timeout: 20_000,
+  });
+  await expect(page.locator('ion-datetime')).toBeAttached();
+
+  // Crucially: we are still on the form — never bounced to /login.
+  expect(new URL(page.url()).pathname).toBe('/new-occasion');
+
+  expect(pageErrors, `uncaught page errors:\n${pageErrors.join('\n')}`).toEqual(
+    [],
+  );
+});
+
 test('space-scoped lists route loads without crashing', async ({ page }) => {
   const pageErrors: string[] = [];
   page.on('pageerror', (e) => pageErrors.push(String(e)));

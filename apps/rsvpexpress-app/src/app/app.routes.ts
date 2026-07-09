@@ -17,12 +17,12 @@ export const appRoutes: Route[] = [
     data: { authGuardPipe: () => redirectToLoginIfNotSignedIn },
   },
   {
-    // Personal-celebration on-ramp. Anonymous-first (NOT auth-guarded): a
-    // first-time visitor lands here with zero friction; the page itself gates
-    // sign-in and resolves the host's family space before handing off to the
-    // reused eventus create-event flow (personal-celebration feature). Entry
-    // point for the marketing landing's "Personal celebration → Create" CTA
-    // (/app/new-occasion?vertical=personal).
+    // Personal-celebration create form. Anonymous-first (NOT auth-guarded) and
+    // form-first: a first-time visitor lands straight on the create form with
+    // zero friction; identity (anonymous sign-in when available) and the host's
+    // family space are resolved invisibly at submit time. Entry point for the
+    // marketing landing's "Personal celebration → Create" CTA
+    // (/new-occasion?vertical=personal). See docs/anonymous-flow.md.
     path: 'new-occasion',
     loadComponent: () =>
       import('./new-occasion/new-occasion-page.component').then(

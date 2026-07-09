@@ -1,23 +1,22 @@
 import { Route } from '@angular/router';
 import { eventusRoutes } from '@sneat/extension-eventus-shared';
 
-// Task 6 (personal-celebration#ac:create-redirects-to-host-view): the on-ramp
-// forwards to the reused eventus create-event route, which on a successful
-// create redirects to the event's host view. The create form and host view are
-// library-internal (not part of the eventus-shared public API), and the redirect
-// itself is tested in the eventus engine. What this app must guarantee is that
-// the reused engine actually provides BOTH ends of that hop — so the redirect
-// target is real and never an orphan. We assert that against the public
-// eventusRoutes the app mounts.
-describe('reused eventus engine: create → host-view route pair', () => {
+// personal-celebration#ac:create-redirects-to-host-view: after a successful
+// create, the /new-occasion form redirects to the event's HOST VIEW
+// (space/family/:spaceID/events/:eventID). That target is provided by the
+// reused eventus engine, so what this app must guarantee is that the mounted
+// engine actually exposes it — the redirect target is real, never an orphan.
+// The engine's own space-scoped create form (events/new) also stays mounted
+// for in-app use (events list "New" button).
+describe('reused eventus engine: create-form + host-view routes', () => {
   const route = (path: string): Route | undefined =>
     eventusRoutes.find((r) => r.path === path);
 
-  it('exposes the create-event route the on-ramp forwards to (events/new)', () => {
-    expect(typeof route('events/new')?.loadComponent).toBe('function');
-  });
-
   it('exposes the event host-view route the create redirect lands on (events/:eventID)', () => {
     expect(typeof route('events/:eventID')?.loadComponent).toBe('function');
+  });
+
+  it('still exposes the space-scoped create-event route for in-app use (events/new)', () => {
+    expect(typeof route('events/new')?.loadComponent).toBe('function');
   });
 });
