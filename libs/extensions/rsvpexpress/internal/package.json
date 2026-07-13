@@ -13,7 +13,7 @@
     "@sneat/core": "^0.9.0",
     "@sneat/space-models": "^0.9.0",
     "@sneat/space-services": "^0.9.0",
-    "@sneat/extension-rsvpexpress-contract": "^0.0.1",
+    "@sneat/extension-rsvpexpress-contract": "workspace:*",
     "vitest": "^4.0.9"
   },
   "sideEffects": false
