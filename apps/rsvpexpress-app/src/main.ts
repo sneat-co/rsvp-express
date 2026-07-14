@@ -13,7 +13,7 @@ import {
 import type { SneatApp } from '@sneat/core';
 import { authRoutes } from '@sneat/auth-ui';
 import { provideEventusInternal } from '@sneat/extension-eventus-internal';
-import { provideRsvpexpressInternal } from '@sneat/extension-rsvpexpress-internal';
+import { provideRsvpexpress } from '@sneat/extension-rsvpexpress';
 import { App } from './app/app';
 import { appRoutes } from './app/app.routes';
 import { rsvpexpressAppEnvironmentConfig } from './environments/environment';
@@ -22,9 +22,8 @@ import { registerIonicons } from './register-ionicons';
 bootstrapApplication(App, {
   providers: [
     ...getStandardSneatProviders(rsvpexpressAppEnvironmentConfig),
-    // Bind the template contract token (RSVPEXPRESS_SERVICE) to its concrete
-    // implementation. The app is the composition root and may wire -internal.
-    ...provideRsvpexpressInternal(),
+    // The app is the composition root and wires the private runtime providers.
+    ...provideRsvpexpress(),
     // `as SneatApp`: the template's placeholder appId isn't in @sneat/core's
     // SneatApp union yet. Remove the cast once @sneat/core allows any string
     // (or once the renamed app's id is registered).

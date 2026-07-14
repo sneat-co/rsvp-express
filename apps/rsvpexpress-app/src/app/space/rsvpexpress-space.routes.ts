@@ -1,5 +1,5 @@
 import { Route } from '@angular/router';
-import { templateRoutes } from '@sneat/extension-rsvpexpress-shared';
+import { templateRoutes } from '@sneat/extension-rsvpexpress-ui';
 import { SpaceComponentBaseParams } from '@sneat/space-components';
 
 // Thin, rsvpexpress-only space shell. It provides SpaceComponentBaseParams

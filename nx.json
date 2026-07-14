@@ -93,9 +93,8 @@
   },
   "release": {
     "projects": [
-      "ext-rsvpexpress-contract",
-      "ext-rsvpexpress-internal",
-      "ext-rsvpexpress-shared"
+      "ext-rsvpexpress-runtime",
+      "ext-rsvpexpress-ui"
     ],
     "projectsRelationship": "independent",
     "docker": {

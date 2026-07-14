@@ -42,6 +42,7 @@
     "@sneat/extension-eventus-contract": "0.0.1",
     "@sneat/extension-eventus-internal": "0.0.1",
     "@sneat/extension-eventus-shared": "0.0.1",
+    "@sneat/extension-rsvpexpress-contract": "^0.0.1",
     "@sneat/grid": "0.22.1",
     "@sneat/logging": "0.22.1",
     "@sneat/mod-assetus-core": "0.11.0",

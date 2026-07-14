@@ -15,14 +15,11 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@sneat/extension-rsvpexpress-contract": [
-        "./libs/extensions/rsvpexpress/contract/src/index.ts"
+      "@sneat/extension-rsvpexpress": [
+        "./libs/extensions/rsvpexpress/runtime/src/index.ts"
       ],
-      "@sneat/extension-rsvpexpress-shared": [
-        "./libs/extensions/rsvpexpress/shared/src/index.ts"
-      ],
-      "@sneat/extension-rsvpexpress-internal": [
-        "./libs/extensions/rsvpexpress/internal/src/index.ts"
+      "@sneat/extension-rsvpexpress-ui": [
+        "./libs/extensions/rsvpexpress/ui/src/index.ts"
       ]
     }
   },

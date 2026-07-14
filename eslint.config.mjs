@@ -21,45 +21,21 @@ export default [
           allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$'],
           depConstraints: [
             {
-              sourceTag: 'scope:rsvpexpress',
-              onlyDependOnLibsWithTags: ['scope:rsvpexpress'],
+              sourceTag: 'layer:contract',
+              onlyDependOnLibsWithTags: ['layer:contract', 'scope:foundation'],
             },
             {
-              sourceTag: 'type:contract',
-              onlyDependOnLibsWithTags: ['type:contract', 'scope:foundation'],
+              sourceTag: 'layer:ui',
+              onlyDependOnLibsWithTags: ['layer:contract', 'layer:ui', 'scope:foundation'],
             },
             {
-              // per-extension scope (scope:rsvpexpress) is deliberately NOT allowed:
-              // -internal carries it, so allowing it would defeat the load-bearing
-              // `type:shared MUST NOT depend on type:internal` rule. Shared reaches
-              // its own contract via type:contract.
-              sourceTag: 'type:shared',
-              onlyDependOnLibsWithTags: [
-                'type:contract',
-                'type:shared',
-                'scope:foundation',
-              ],
+              sourceTag: 'layer:runtime',
+              onlyDependOnLibsWithTags: ['layer:contract', 'layer:ui', 'layer:runtime', 'scope:foundation'],
             },
             {
-              sourceTag: 'type:internal',
-              onlyDependOnLibsWithTags: [
-                'type:contract',
-                'type:shared',
-                'type:internal',
-                'scope:foundation',
-                'scope:rsvpexpress',
-              ],
-            },
-            {
-              // The app is the composition root: it may consume every tier,
-              // including type:internal (to wire provider factories at bootstrap).
+              // The app is the composition root and may wire runtime providers.
               sourceTag: 'type:app',
-              onlyDependOnLibsWithTags: [
-                'type:lib',
-                'type:contract',
-                'type:shared',
-                'type:internal',
-              ],
+              onlyDependOnLibsWithTags: ['type:lib', 'layer:contract', 'layer:ui', 'layer:runtime'],
             },
             {
               sourceTag: 'type:e2e',
@@ -67,7 +43,7 @@ export default [
             },
             {
               sourceTag: 'type:lib',
-              onlyDependOnLibsWithTags: ['type:lib', 'type:contract'],
+              onlyDependOnLibsWithTags: ['type:lib', 'layer:contract'],
             },
           ],
         },

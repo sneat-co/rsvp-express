@@ -15,7 +15,7 @@ scaffolded from [`sneat-ext-template`](https://github.com/sneat-co/sneat-ext-tem
 in `sneat-co/backstage`.
 
 > **Status:** scaffold only. The placeholder pages under
-> `libs/extensions/rsvpexpress/shared` are inherited template demo content
+> `libs/extensions/rsvpexpress/ui` contains inherited template demo content
 > (lists), not yet the RSVP occasion/response surfaces. The contract surface
 > (`*-ext` TypeSpec) and the `sneat-go` backend are not wired yet — both are
 > gated on the contract/response-schema design the spec defers to plan-time.
@@ -35,9 +35,8 @@ apps/
   rsvpexpress-app/        # the Ionic app (composition root + e2e harness)
   rsvpexpress-app-e2e/    # Playwright e2e
 libs/extensions/rsvpexpress/
-  contract/            # @sneat/extension-rsvpexpress-contract  — tokens & DTOs
-  internal/            # @sneat/extension-rsvpexpress-internal   — service impls + provideRsvpexpressInternal()
-  shared/              # @sneat/extension-rsvpexpress-shared     — pages/components
+  runtime/             # @sneat/extension-rsvpexpress            — private service implementations
+  ui/                  # @sneat/extension-rsvpexpress-ui         — private pages/components
 ```
 
 ## Develop

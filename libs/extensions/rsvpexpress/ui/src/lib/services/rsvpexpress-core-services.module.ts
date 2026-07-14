@@ -5,8 +5,8 @@ import {
 } from './rsvpexpress-app-state.service';
 
 // Provides the template UI-state service. The concrete ListService is no longer
-// provided here — it is bound to the RSVPEXPRESS_SERVICE contract token by
-// provideRsvpexpressInternal() at app bootstrap (the app is the composition root).
+// provided here — the app composition root binds it to the contract token via
+// provideRsvpexpress().
 @NgModule({
   providers: [
     {

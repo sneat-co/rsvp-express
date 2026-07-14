@@ -1,7 +1,7 @@
 {
-  "name": "ext-rsvpexpress-shared",
+  "name": "ext-rsvpexpress-ui",
   "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/extensions/rsvpexpress/shared/src",
+  "sourceRoot": "libs/extensions/rsvpexpress/ui/src",
   "prefix": "lib",
   "projectType": "library",
   "release": {
@@ -14,8 +14,8 @@
     }
   },
   "tags": [
-    "type:shared",
-    "scope:rsvpexpress"
+    "layer:ui",
+    "domain:rsvpexpress"
   ],
   "targets": {
     "build": {
@@ -24,12 +24,12 @@
         "{workspaceRoot}/dist/{projectRoot}"
       ],
       "options": {
-        "project": "libs/extensions/rsvpexpress/shared/ng-package.json",
-        "tsConfig": "libs/extensions/rsvpexpress/shared/tsconfig.lib.json"
+        "project": "libs/extensions/rsvpexpress/ui/ng-package.json",
+        "tsConfig": "libs/extensions/rsvpexpress/ui/tsconfig.lib.json"
       },
       "configurations": {
         "production": {
-          "tsConfig": "libs/extensions/rsvpexpress/shared/tsconfig.lib.prod.json"
+          "tsConfig": "libs/extensions/rsvpexpress/ui/tsconfig.lib.prod.json"
         },
         "development": {}
       },
@@ -44,7 +44,7 @@
       "executor": "@nx/angular:unit-test",
       "options": {
         "watch": false,
-        "runnerConfig": "libs/extensions/rsvpexpress/shared/vitest.config.ts"
+        "runnerConfig": "libs/extensions/rsvpexpress/ui/vitest.config.ts"
       }
     },
     "lint": {
