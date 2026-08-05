@@ -22,7 +22,7 @@ describe('resolveFamilySpaceID', () => {
 
   it('returns null when the user has spaces but none are family', () => {
     expect(
-      resolveFamilySpaceID(record({ t1: brief('team'), p1: brief('private') })),
+      resolveFamilySpaceID(record({ t1: brief('team'), p1: brief('personal') })),
     ).toBeNull();
   });
 
