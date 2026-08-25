@@ -22,7 +22,7 @@ import {
   IonTextarea,
   IonTitle,
   IonToolbar,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { ISneatUserState, SneatUserService } from '@sneat/auth-core';
 import {
   EVENTUS_EVENT_SERVICE,

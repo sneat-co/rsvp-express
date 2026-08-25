@@ -3,7 +3,12 @@ import { nxE2EPreset } from '@nx/playwright/preset';
 import { workspaceRoot } from '@nx/devkit';
 
 // For CI, you may want to set BASE_URL to the deployed application.
-const baseURL = process.env['BASE_URL'] || 'http://localhost:4200';
+// Port 4879 (never 4200): a worktree's Vite/dev-server cache resolves through
+// the git commondir into the canonical clone's .angular/cache, which other
+// worktrees/lanes share — a shared port compounds that into flaky e2e
+// timeouts. serve-static (below) sidesteps the dev-server/Vite JIT path
+// entirely by serving the already-built production output.
+const baseURL = process.env['BASE_URL'] || 'http://localhost:4879';
 
 /**
  * Read environment variables from file.
@@ -22,10 +27,12 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
   },
-  /* Run your local dev server before starting the tests */
+  /* Serve the production build as static files rather than the Vite dev
+   * server: no JIT compilation/prebundling in the request path, so there's
+   * nothing for a worktree's shared .angular/cache to make flaky. */
   webServer: {
-    command: 'pnpm exec nx run rsvpexpress-app:serve',
-    url: 'http://localhost:4200',
+    command: 'pnpm exec nx run rsvpexpress-app:serve-static',
+    url: 'http://localhost:4879',
     reuseExistingServer: true,
     cwd: workspaceRoot,
     // Cold CI builds the app on first request; allow generous startup time.

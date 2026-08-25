@@ -56,6 +56,10 @@
     "serve": {
       "continuous": true,
       "executor": "@angular/build:dev-server",
+      "options": {
+        "port": 4878,
+        "prebundle": false
+      },
       "configurations": {
         "production": {
           "buildTarget": "rsvpexpress-app:build:production"
@@ -81,7 +85,7 @@
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "rsvpexpress-app:build",
-        "port": 4200,
+        "port": 4879,
         "staticFilePath": "dist/apps/rsvpexpress-app/browser",
         "spa": true
       }
