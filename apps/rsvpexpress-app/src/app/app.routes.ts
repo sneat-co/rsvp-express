@@ -1,6 +1,5 @@
 import { Route } from '@angular/router';
-import { AuthGuard } from '@angular/fire/auth-guard';
-import { redirectToLoginIfNotSignedIn } from '@sneat/auth-core';
+import { sneatAuthGuard } from '@sneat/auth-core';
 
 export const appRoutes: Route[] = [
   {
@@ -13,8 +12,7 @@ export const appRoutes: Route[] = [
       import('./home/rsvpexpress-home-page.component').then(
         (m) => m.RsvpexpressHomePageComponent,
       ),
-    canActivate: [AuthGuard],
-    data: { authGuardPipe: () => redirectToLoginIfNotSignedIn },
+    canActivate: [sneatAuthGuard],
   },
   {
     // Personal-celebration create form. Form-first (NOT auth-guarded): a
@@ -52,7 +50,7 @@ export const appRoutes: Route[] = [
       import('./my/my-profile-page.component').then(
         (m) => m.MyProfilePageComponent,
       ),
-    canActivate: [AuthGuard],
-    data: { title: 'My profile', authGuardPipe: () => redirectToLoginIfNotSignedIn },
+    canActivate: [sneatAuthGuard],
+    data: { title: 'My profile' },
   },
 ];

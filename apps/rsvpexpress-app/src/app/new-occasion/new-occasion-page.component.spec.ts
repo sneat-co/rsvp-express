@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { SneatUserService } from '@sneat/auth-core';
-import { EVENTUS_EVENT_SERVICE } from '@sneat/extension-eventus-contract';
+import { EVENTIUS_EVENT_SERVICE } from '@sneat/extension-eventius-contract';
 import { SpaceService } from '@sneat/space-services';
 import { BehaviorSubject, of } from 'rxjs';
 import { vi } from 'vitest';
@@ -26,7 +26,7 @@ function setup(userState: unknown) {
       provideRouter([]),
       { provide: SneatUserService, useValue: { userState: userState$ } },
       { provide: SpaceService, useValue: { createSpace } },
-      { provide: EVENTUS_EVENT_SERVICE, useValue: { createEvent } },
+      { provide: EVENTIUS_EVENT_SERVICE, useValue: { createEvent } },
     ],
   });
   // The component provides the real SpaceService at component level (it is not
