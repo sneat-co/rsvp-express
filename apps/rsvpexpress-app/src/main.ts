@@ -12,7 +12,7 @@ import {
 } from '@sneat/app';
 import type { SneatApp } from '@sneat/core';
 import { authRoutes } from '@sneat/auth-ui';
-import { provideEventusInternal } from '@sneat/extension-eventus-internal';
+import { provideEventius } from '@sneat/extension-eventius';
 import { provideRsvpexpress } from '@sneat/extension-rsvpexpress';
 import { App } from './app/app';
 import { appRoutes } from './app/app.routes';
@@ -28,19 +28,19 @@ bootstrapApplication(App, {
     // SneatApp union yet. Remove the cast once @sneat/core allows any string
     // (or once the renamed app's id is registered).
     provideAppInfo({ appId: 'rsvpexpress' as SneatApp, appTitle: 'Rsvpexpress.app' }),
-    // withComponentInputBinding(): the reused eventus pages read spaceID (and
+    // withComponentInputBinding(): the reused eventius pages read spaceID (and
     // eventID) via input.required(), bound from the route params.
     // paramsInheritanceStrategy 'always': events/:eventID pages inherit the
-    // parent space route's :spaceType/:spaceID params. Mirrors eventus-app.
+    // parent space route's :spaceType/:spaceID params. Mirrors eventius-app.
     provideRouter(
       [...appRoutes, ...authRoutes],
       withComponentInputBinding(),
       withRouterConfig({ paramsInheritanceStrategy: 'always' }),
     ),
     provideRolesByType(undefined),
-    // Binds the concrete eventus services to their contract tokens so the reused
-    // eventus pages/space-menu (which inject the I*Service tokens) resolve.
-    ...provideEventusInternal(),
+    // Binds the concrete eventius services to their contract tokens so the reused
+    // eventius pages/space-menu (which inject the I*Service tokens) resolve.
+    ...provideEventius(),
   ],
 }).catch((err) => console.error(err));
 

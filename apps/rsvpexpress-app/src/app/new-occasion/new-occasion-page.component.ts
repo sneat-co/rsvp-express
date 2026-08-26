@@ -25,10 +25,10 @@ import {
 } from '@ionic/angular';
 import { ISneatUserState, SneatUserService } from '@sneat/auth-core';
 import {
-  EVENTUS_EVENT_SERVICE,
+  EVENTIUS_EVENT_SERVICE,
   ICreateEventRequest,
   extractErrorMessage,
-} from '@sneat/extension-eventus-contract';
+} from '@sneat/extension-eventius-contract';
 import { SpaceService } from '@sneat/space-services';
 import { firstValueFrom, filter, map, timeout, catchError, of } from 'rxjs';
 import {
@@ -178,11 +178,11 @@ import { resolveFamilySpaceID } from './resolve-family-space';
 export class NewOccasionPageComponent {
   private readonly userService = inject(SneatUserService);
   private readonly spaceService = inject(SpaceService);
-  private readonly eventService = inject(EVENTUS_EVENT_SERVICE);
+  private readonly eventService = inject(EVENTIUS_EVENT_SERVICE);
   private readonly router = inject(Router);
 
-  // Form model — mirrors the eventus CreateEventPageComponent fields so the
-  // created entity is exactly a personal-celebration eventus event.
+  // Form model — mirrors the eventius CreateEventPageComponent fields so the
+  // created entity is exactly a personal-celebration eventius event.
   protected title = '';
   protected start = '';
   protected location = '';
