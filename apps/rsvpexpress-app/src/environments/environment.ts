@@ -17,10 +17,9 @@ export const rsvpexpressAppEnvironmentConfig: IEnvironmentConfig =
       projectId: 'sneat-eur3-1',
       appId: '1:588648831063:web:303af7e0c5f8a7b10d6b12',
       apiKey: 'AIzaSyCeQu1WC182yD0VHrRm4nHUxVf27fY-MLQ',
-      // authDomain intentionally omitted: appEnvironmentConfig defaults it to the
-      // current origin, so sign-in stays same-origin whether the app is served at
-      // template.app, rsvpexpress-app.web.app, or a preview channel. (template.app is a
-      // Firebase Auth authorized domain serving /__/auth/handler.)
+      // authDomain intentionally omitted: appEnvironmentConfig (@sneat/app)
+      // defaults it to the shared, Firebase-hosted auth.sneat.co, so rsvp.express
+      // needs no /__/* auth proxy of its own.
       messagingSenderId: '588648831063',
       measurementId: 'G-TYBDTV738R',
     },
