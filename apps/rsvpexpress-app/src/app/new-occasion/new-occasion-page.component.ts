@@ -259,7 +259,9 @@ export class NewOccasionPageComponent {
     } catch (err) {
       this.submitting.set(false);
       this.submitLabel.set('Create celebration');
-      this.error.set(extractErrorMessage(err, 'Failed to create your celebration.'));
+      this.error.set(
+        extractErrorMessage(err, 'Failed to create your celebration.'),
+      );
     }
   }
 
@@ -285,7 +287,8 @@ export class NewOccasionPageComponent {
 
     // 3. Family space already on the user record?
     const withRecord =
-      (await this.nextUserState((s) => s.record !== undefined, 10_000)) ?? state;
+      (await this.nextUserState((s) => s.record !== undefined, 10_000)) ??
+      state;
     let familySpaceID: string | null | undefined = resolveFamilySpaceID(
       withRecord.record,
     );
@@ -360,7 +363,12 @@ export class NewOccasionPageComponent {
     // the post-login redirect target, mirroring GameBoard.live's new-game).
     void this.router.navigate(['/login'], {
       fragment: '/new-occasion',
-      queryParams: { reason: 'Sign in to publish — your celebration is saved' },
+      // mode=sign-up: first-time hosts reach login from this signup-at-submit
+      // form, so open the shared login form on its Sign up tab.
+      queryParams: {
+        mode: 'sign-up',
+        reason: 'Sign in to publish — your celebration is saved',
+      },
     });
   }
 }

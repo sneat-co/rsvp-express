@@ -58,7 +58,12 @@ function setup(userState: unknown) {
 
 const familyUser = {
   status: 'authenticated',
-  user: { uid: 'u1', isAnonymous: false, emailVerified: true, providerData: [] },
+  user: {
+    uid: 'u1',
+    isAnonymous: false,
+    emailVerified: true,
+    providerData: [],
+  },
   record: {
     title: 'Test Host',
     spaces: { s1: { title: 'Family', type: 'family', roles: ['creator'] } },
@@ -117,7 +122,10 @@ describe('NewOccasionPageComponent', () => {
     const { cmp, createEvent, createSpace, fillForm } = setup({
       status: 'authenticated',
       user: { uid: 'u1', isAnonymous: false, providerData: [] },
-      record: { title: 'Host', spaces: { w1: { type: 'work', title: 'Work' } } },
+      record: {
+        title: 'Host',
+        spaces: { w1: { type: 'work', title: 'Work' } },
+      },
     });
     fillForm();
     await cmp.submit();
@@ -137,6 +145,10 @@ describe('NewOccasionPageComponent', () => {
     const [commands, extras] = navigate.mock.calls[0];
     expect(commands).toEqual(['/login']);
     expect(extras?.fragment).toBe('/new-occasion');
+    expect(extras?.queryParams).toEqual({
+      mode: 'sign-up',
+      reason: 'Sign in to publish — your celebration is saved',
+    });
     const draft = JSON.parse(
       sessionStorage.getItem('rsvpexpress.new-occasion.draft') ?? 'null',
     );
