@@ -47,8 +47,5 @@
         "runnerConfig": "libs/extensions/rsvpexpress/ui/vitest.config.ts"
       }
     },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    }
   }
 }
