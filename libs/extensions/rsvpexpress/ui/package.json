@@ -23,7 +23,7 @@
     "@sneat/space-services": "^0.27.0",
     "@sneat/ui": "^0.27.0",
     "@sneat/extension-rsvpexpress-contract": "^0.0.5",
-    "vitest": "^4.0.9",
+    "vitest": "^4.0.9 || ^5.0.0",
     "@sneat/extension-contactus": "^0.14.0",
     "@sneat/extension-contactus-ui": "^0.14.0"
   },
