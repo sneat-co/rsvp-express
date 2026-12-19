@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
 # Feature: RSVP.express Marketing Landing
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/marketing-landing?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/marketing-landing?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/marketing-landing?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/marketing-landing?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/marketing-landing?op=explore) | [Edit](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/marketing-landing?op=edit) | [Ask question](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/marketing-landing?op=ask) | [Request change](https://specscore.studio/app/github.com/sneat-co/rsvp-express/spec/features/marketing-landing?op=request-change) |
 **Status:** Draft
 **Source Ideas:** rsvp-express-homepage
 
@@ -197,4 +197,4 @@ login-gated, and never implies guests must sign up.
   not change the spec'd behavior.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

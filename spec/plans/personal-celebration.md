@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Draft
 ---
 # Plan: Create Personal Celebration
@@ -151,4 +151,4 @@ deep-link reaches the on-ramp on the deployed (or locally-served) app.
   `CLOUDFLARE_*` secrets; until then the app deploys to its `workers.dev` URL.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*
