@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Draft
 ---
 # Plan: Create Personal Celebration — Real-Stack E2E
@@ -237,4 +237,4 @@ access CI needs.
   `@sneat` Go modules the backend imports.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*
